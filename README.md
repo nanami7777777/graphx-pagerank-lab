@@ -70,6 +70,7 @@ docker compose down
 
 - [实验报告](report/graphx-pagerank-report.docx)
 - [ARM64 实测结果](report/evidence/arm64-experiment.json)与 [HDFS 块副本检查](report/evidence/arm64-hdfs-fsck.txt)
+- [AMD64 实测结果](report/evidence/amd64-experiment.json)与 [HDFS 块副本检查](report/evidence/amd64-hdfs-fsck.txt)
 - [GitHub Actions 运行记录](https://github.com/nanami7777777/graphx-pagerank-lab/actions/workflows/containers.yml)
 
 三个管理入口仅绑定宿主机回环地址。HDFS 使用容器网络内的实验权限配置，集群用于课程演示。

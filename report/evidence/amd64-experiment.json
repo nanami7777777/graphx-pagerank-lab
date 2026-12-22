@@ -1,0 +1,108 @@
+{
+  "cluster": {
+    "ready": true,
+    "dataNodes": 2,
+    "workers": 2
+  },
+  "upload": {
+    "vertices": 4,
+    "edges": 5,
+    "seconds": 24.22,
+    "max_absolute_error": 0.0,
+    "top": [
+      {
+        "vertex": "3",
+        "score": 2.698933854723872
+      },
+      {
+        "vertex": "2",
+        "score": 0.5440661083852879
+      },
+      {
+        "vertex": "1",
+        "score": 0.4913859888589663
+      },
+      {
+        "vertex": "-9223372036854775808",
+        "score": 0.26561404803187366
+      }
+    ],
+    "job_id": "30efb2a084314a07afbdc9fa26dd3557"
+  },
+  "demo": {
+    "vertices": 4,
+    "edges": 5,
+    "seconds": 28.42,
+    "max_absolute_error": 3.3306690738754696e-16,
+    "top": [
+      {
+        "vertex": "3",
+        "score": 1.57661877225928
+      },
+      {
+        "vertex": "1",
+        "score": 1.4901259564203877
+      },
+      {
+        "vertex": "2",
+        "score": 0.783255271320332
+      },
+      {
+        "vertex": "4",
+        "score": 0.15000000000000002
+      }
+    ],
+    "job_id": "2b4cbecefec04095aecd054738b634fd"
+  },
+  "snap": {
+    "vertices": 1005,
+    "edges": 25571,
+    "seconds": 28.39,
+    "max_absolute_error": 2.6645352591003757e-15,
+    "top": [
+      {
+        "vertex": "1",
+        "score": 9.817951728501418
+      },
+      {
+        "vertex": "130",
+        "score": 7.190588424257502
+      },
+      {
+        "vertex": "160",
+        "score": 6.7824659290789695
+      },
+      {
+        "vertex": "62",
+        "score": 5.340728609579186
+      },
+      {
+        "vertex": "86",
+        "score": 5.147834588990409
+      },
+      {
+        "vertex": "107",
+        "score": 5.021709219807125
+      },
+      {
+        "vertex": "365",
+        "score": 4.804989344304504
+      },
+      {
+        "vertex": "121",
+        "score": 4.737463200041237
+      },
+      {
+        "vertex": "5",
+        "score": 4.540056836073524
+      },
+      {
+        "vertex": "129",
+        "score": 4.468101411587211
+      }
+    ],
+    "job_id": "cec23abae57d44cdadf4436d4cf4ccd7"
+  },
+  "malformed_error": "第 2 行需要两个整数节点编号，用空格、制表符或逗号分隔。",
+  "hdfs_live_replicas": 2
+}
