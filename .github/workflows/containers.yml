@@ -39,6 +39,7 @@ jobs:
         with:
           name: cluster-verification
           path: .verification/
+          include-hidden-files: true
 
   build-platform:
     needs: validate
