@@ -1,0 +1,118 @@
+name: graphx-pagerank
+
+x-hdfs: &hdfs
+  image: ${HDFS_IMAGE:-ghcr.io/nanami7777777/graphx-pagerank-lab/hdfs:latest}
+  build:
+    context: .
+    dockerfile: docker/hdfs/Dockerfile
+  init: true
+
+x-spark: &spark
+  image: ${SPARK_IMAGE:-ghcr.io/nanami7777777/graphx-pagerank-lab/spark:latest}
+  build:
+    context: .
+    dockerfile: docker/spark/Dockerfile
+  init: true
+
+x-worker: &worker
+  <<: *spark
+  command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+  environment:
+    SPARK_DAEMON_MEMORY: 384m
+    SPARK_WORKER_CORES: "1"
+    SPARK_WORKER_MEMORY: 768m
+  depends_on:
+    spark-master:
+      condition: service_healthy
+
+services:
+  namenode:
+    <<: *hdfs
+    hostname: namenode
+    command: ["namenode"]
+    ports:
+      - "127.0.0.1:${HDFS_PORT:-9870}:9870"
+    volumes:
+      - namenode:/var/hadoop
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9870/jmx?qry=Hadoop:service=NameNode,name=NameNodeInfo"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  datanode-1:
+    <<: *hdfs
+    hostname: datanode-1
+    command: ["datanode"]
+    depends_on:
+      namenode:
+        condition: service_healthy
+    volumes:
+      - datanode-1:/var/hadoop
+
+  datanode-2:
+    <<: *hdfs
+    hostname: datanode-2
+    command: ["datanode"]
+    depends_on:
+      namenode:
+        condition: service_healthy
+    volumes:
+      - datanode-2:/var/hadoop
+
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    environment:
+      SPARK_DAEMON_MEMORY: 384m
+    ports:
+      - "127.0.0.1:${SPARK_UI_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://spark-master:8080/json/', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  spark-worker-1:
+    <<: *worker
+    hostname: spark-worker-1
+
+  spark-worker-2:
+    <<: *worker
+    hostname: spark-worker-2
+
+  web:
+    <<: *spark
+    hostname: web
+    command: ["python3", "/app/app.py"]
+    environment:
+      GRAPH_STATE_DIR: /app/state
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    volumes:
+      - jobs:/app/state
+    depends_on:
+      namenode:
+        condition: service_healthy
+      datanode-1:
+        condition: service_started
+      datanode-2:
+        condition: service_started
+      spark-master:
+        condition: service_healthy
+      spark-worker-1:
+        condition: service_started
+      spark-worker-2:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  namenode:
+  datanode-1:
+  datanode-2:
+  jobs:

@@ -1,0 +1,13 @@
+*
+!docker/
+!docker/**
+!job/
+!job/pom.xml
+!job/src/
+!job/src/**
+!web/
+!web/app.py
+!web/static/
+!web/static/**
+!data/
+!data/demo.txt
