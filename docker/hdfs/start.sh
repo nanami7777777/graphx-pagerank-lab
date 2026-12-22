@@ -9,7 +9,6 @@ case "${1:-}" in
     exec hdfs namenode
     ;;
   datanode)
-    export HDFS_DATANODE_OPTS="${HDFS_DATANODE_OPTS:-} -Ddfs.datanode.hostname=$(hostname)"
     exec hdfs datanode
     ;;
   *)

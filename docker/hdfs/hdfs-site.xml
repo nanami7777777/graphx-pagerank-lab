@@ -21,6 +21,10 @@
     <value>false</value>
   </property>
   <property>
+    <name>dfs.datanode.hostname</name>
+    <value>${env.HOSTNAME}</value>
+  </property>
+  <property>
     <name>dfs.client.use.datanode.hostname</name>
     <value>true</value>
   </property>

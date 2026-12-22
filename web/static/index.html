@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f4fc">
+  <title>GraphX PageRank 工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="shell top">
+    <a href="/" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> GraphX 工作台</a>
+    <div class="cluster" id="cluster" aria-live="polite"><span class="lamp"></span><span id="cluster-text">检查集群</span></div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>PageRank</h1>
+      <p>上传有向边表，查看网络中得分最高的节点。</p>
+    </div>
+    <div class="workspace">
+      <section class="card input" aria-labelledby="input-title">
+        <h2 id="input-title">计算任务</h2>
+        <form id="job-form">
+          <label for="source">数据集</label>
+          <select id="source" name="source">
+            <option value="snap">SNAP email-Eu-core</option>
+            <option value="demo">四节点演示图</option>
+            <option value="upload">上传边表</option>
+          </select>
+          <p class="hint" id="source-hint">研究机构内部的公开邮件通信网络</p>
+          <div id="file-panel" hidden>
+            <label for="edge-file">边表文件</label>
+            <input id="edge-file" type="file" accept=".txt,.tsv,.csv,.edges,text/plain,text/csv" aria-describedby="format-hint">
+            <p class="hint" id="format-hint">UTF-8 文本，最大 16 MiB。每行填写两个整数，中间用空白或逗号分隔。可用 # 标注注释。</p>
+          </div>
+          <div class="parameters">
+            <div><label for="iterations">迭代次数</label><input id="iterations" type="number" min="1" max="50" value="20" required></div>
+            <div><span class="label">重置概率</span><span class="constant">0.15</span></div>
+          </div>
+          <button class="primary" id="run" type="submit" disabled>运行 PageRank <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="job-status" aria-live="polite">
+          <span class="lamp" aria-hidden="true"></span>
+          <span id="job-status">等待提交任务</span>
+        </div>
+      </section>
+      <section class="card output" aria-labelledby="output-title">
+        <div class="output-head">
+          <div><h2 id="output-title">节点排名</h2><p id="result-dataset" class="hint" hidden></p></div>
+          <button type="button" class="secondary" id="csv" hidden>下载 CSV <span aria-hidden="true">↓</span></button>
+        </div>
+        <div id="empty" class="empty">
+          <div class="chart-placeholder" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p>运行任务后，此处显示排名和图规模。</p>
+        </div>
+        <div id="result" hidden>
+          <dl class="metrics">
+            <div><dt>节点</dt><dd id="vertices"></dd></div>
+            <div><dt>有向边</dt><dd id="edges"></dd></div>
+            <div><dt>任务耗时</dt><dd id="seconds"></dd></div>
+          </dl>
+          <div class="ranking-head"><span>节点编号</span><span>PageRank 得分</span></div>
+          <ol id="chart" class="chart" aria-label="PageRank 排名"></ol>
+          <details id="details" hidden>
+            <summary id="details-label">其余排名</summary>
+            <table>
+              <thead><tr><th scope="col">排名</th><th scope="col">节点编号</th><th scope="col">PageRank</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
