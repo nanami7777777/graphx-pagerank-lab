@@ -27,11 +27,11 @@ docker compose pull
 docker compose up -d --no-build --pull never --wait
 ```
 
-要复现某个镜像版本，可把两个镜像引用写到当前目录的 `.env` 中，替换 `<提交 SHA>` 为同一次构建的完整 SHA。也可使用镜像摘要固定版本。
+要复现报告中的版本，可把以下镜像摘要写入当前目录的 `.env`，然后执行上述拉取和启动命令。两个摘要均为多架构镜像索引，Docker 会选择主机对应的架构。[发布和拉取验证记录](https://github.com/nanami7777777/graphx-pagerank-lab/actions/runs/50968347540)
 
 ```dotenv
-HDFS_IMAGE=ghcr.io/nanami7777777/graphx-pagerank-lab/hdfs:sha-<提交 SHA>
-SPARK_IMAGE=ghcr.io/nanami7777777/graphx-pagerank-lab/spark:sha-<提交 SHA>
+HDFS_IMAGE=ghcr.io/nanami7777777/graphx-pagerank-lab/hdfs@sha256:aaee124fabb500158bbc8f37e3f29eaa7a0fcaddbd0438a79dd6831cf71d151a
+SPARK_IMAGE=ghcr.io/nanami7777777/graphx-pagerank-lab/spark@sha256:a9ef9c3297fedb2758719cd263f99363d8a41a21a82e2ed9772f712d89a0a876
 ```
 
 ## 使用
