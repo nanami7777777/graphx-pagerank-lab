@@ -1,0 +1,51 @@
+FSCK started by root (auth:SIMPLE) from /172.18.0.2 for path /graphlab/659bba1f5236433b8d6413334e68cde5 at Tue Dec 22 03:57:13 UTC 2026
+
+/graphlab/659bba1f5236433b8d6413334e68cde5 <dir>
+/graphlab/659bba1f5236433b8d6413334e68cde5/edges.txt 192698 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-650448126-172.18.0.2-1797911701683:blk_1073741831_1007 len=192698 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-5e9eb425-c128-4b64-9615-a1ac3891395a,DISK], DatanodeInfoWithStorage[172.18.0.7:9866,DS-1e9078ad-5235-4edc-bc29-932ddda2e9df,DISK]]
+
+/graphlab/659bba1f5236433b8d6413334e68cde5/result <dir>
+/graphlab/659bba1f5236433b8d6413334e68cde5/result/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/graphlab/659bba1f5236433b8d6413334e68cde5/result/part-00000 2739 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-650448126-172.18.0.2-1797911701683:blk_1073741832_1008 len=2739 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.7:9866,DS-1e9078ad-5235-4edc-bc29-932ddda2e9df,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-5e9eb425-c128-4b64-9615-a1ac3891395a,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			2
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	195437 B
+ Total files:	3
+ Total blocks (validated):	2 (avg. block size 97718 B)
+ Minimally replicated blocks:	2 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Tue Dec 22 03:57:13 UTC 2026 in 8 milliseconds
+
+
+The filesystem under path '/graphlab/659bba1f5236433b8d6413334e68cde5' is HEALTHY
